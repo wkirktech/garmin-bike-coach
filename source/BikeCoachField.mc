@@ -24,6 +24,8 @@ class BikeCoachField extends WatchUi.DataField {
     private var _alertText as String = "";
     private var _alertUntil as Number = 0;
     private var _targetReady as Boolean = false;
+    private var _beachOn as Boolean = true;
+    private var _beach as WatchUi.BitmapResource? = null;
 
     function initialize() {
         DataField.initialize();
@@ -35,6 +37,7 @@ class BikeCoachField extends WatchUi.DataField {
 
     function loadSettings() as Void {
         _engine.hrCeiling = readNum("hrCeiling", 132);
+        _beachOn = readBool("beachOn", true);
         _targetReady = false;   // recomputed when the ride starts
         _engine.cadTarget = readNum("cadStart", 80);
     }
@@ -47,6 +50,17 @@ class BikeCoachField extends WatchUi.DataField {
             }
             if (v instanceof Float || v instanceof Double) {
                 return v.toNumber();
+            }
+        } catch (e) {
+        }
+        return fallback;
+    }
+
+    private function readBool(key as String, fallback as Boolean) as Boolean {
+        try {
+            var v = Application.Properties.getValue(key);
+            if (v instanceof Boolean) {
+                return v;
             }
         } catch (e) {
         }
@@ -135,26 +149,51 @@ class BikeCoachField extends WatchUi.DataField {
             return;
         }
 
-        // Full screen: time / cadence / heart rate
+        // Full screen: beach picture, then time / cadence / heart rate
+        if (_beachOn) {
+            if (_beach == null) {
+                try {
+                    _beach = WatchUi.loadResource(Rez.Drawables.Beach) as WatchUi.BitmapResource;
+                } catch (e) {
+                    _beachOn = false;   // not enough memory: plain screen
+                }
+            }
+            if (_beach != null) {
+                var b = _beach as WatchUi.BitmapResource;
+                dc.drawBitmap((w - b.getWidth()) / 2, (h - b.getHeight()) / 2, b);
+            }
+        }
+        var top = Graphics.TEXT_JUSTIFY_CENTER;
         var gap = (h - need) / 4;
         var y = gap;
-        dc.setColor(Graphics.COLOR_LT_GRAY, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, y, small, time, Graphics.TEXT_JUSTIFY_CENTER);
+        outlined(dc, w / 2, y, small, time, Graphics.COLOR_WHITE, top);
         y += dc.getFontHeight(small) + gap;
 
         if (alerting) {
-            dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, y + dc.getFontHeight(big) / 2, Graphics.FONT_LARGE, _alertText,
+            outlined(dc, w / 2, y + dc.getFontHeight(big) / 2, Graphics.FONT_LARGE, _alertText, Graphics.COLOR_YELLOW,
                 Graphics.TEXT_JUSTIFY_CENTER | Graphics.TEXT_JUSTIFY_VCENTER);
         } else {
-            dc.setColor(cadColor(), Graphics.COLOR_TRANSPARENT);
-            dc.drawText(w / 2, y, big, cadText, Graphics.TEXT_JUSTIFY_CENTER);
+            outlined(dc, w / 2, y, big, cadText, cadColor(), top);
         }
         y += dc.getFontHeight(big) + gap;
 
         var over = _hr != null && _hr > _engine.hrCeiling;
-        dc.setColor(over ? Graphics.COLOR_RED : Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
-        dc.drawText(w / 2, y, small, "HR " + hrText, Graphics.TEXT_JUSTIFY_CENTER);
+        outlined(dc, w / 2, y, small, "HR " + hrText, over ? Graphics.COLOR_RED : Graphics.COLOR_WHITE, top);
+    }
+
+    // Text with a black outline so it reads on top of the picture.
+    private function outlined(dc as Graphics.Dc, x as Number, y as Number, font as Graphics.FontType,
+            text as String, color as Graphics.ColorType, just as Number) as Void {
+        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        for (var dx = -3; dx <= 3; dx += 3) {
+            for (var dy = -3; dy <= 3; dy += 3) {
+                if (dx != 0 || dy != 0) {
+                    dc.drawText(x + dx, y + dy, font, text, just);
+                }
+            }
+        }
+        dc.setColor(color, Graphics.COLOR_TRANSPARENT);
+        dc.drawText(x, y, font, text, just);
     }
 
     private function cadColor() as Number {

@@ -5,4 +5,5 @@
     <string id="cadStartTitle">Cadence target, week 1 (rpm)</string>
     <string id="cadStepTitle">Add to target each week (rpm)</string>
     <string id="cadMaxTitle">Highest cadence target (rpm)</string>
+    <string id="beachOnTitle">Beach background (full-screen layout)</string>
 </strings>
