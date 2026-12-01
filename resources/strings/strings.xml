@@ -1,0 +1,8 @@
+<strings>
+    <string id="AppName">Bike Coach</string>
+
+    <string id="hrCeilingTitle">Max heart rate (bpm, top of Zone 2)</string>
+    <string id="cadStartTitle">Cadence target, week 1 (rpm)</string>
+    <string id="cadStepTitle">Add to target each week (rpm)</string>
+    <string id="cadMaxTitle">Highest cadence target (rpm)</string>
+</strings>
