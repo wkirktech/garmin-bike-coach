@@ -4,7 +4,7 @@ A simple indoor-bike coach for the Garmin Instinct 3 AMOLED and a crank cadence 
 
 **Screen:** ride time, cadence (green = on target, orange = under) and heart rate (red = over the ceiling), on a beach picture in a 1-field layout (turn it off with the *Beach background* setting).
 
-Before building, run `python tools/make_beach.py` for the built-in drawn beach, or `python tools/make_beach.py --photo C:/path/your.jpg` to use your own photo. The picture is git-ignored, so a personal photo never lands in the repo.
+Before building, run `python tools/make_beach.py` for the built-in drawn beach, or `python tools/make_beach.py --photo C:/path/your.jpg` to use your own photo. The repo includes the vacation beach photo (`resources/drawables/beach.png`, already dimmed), so it builds as is. Re-run the script only to change the picture.
 
 | Alert | Rule (defaults) | You feel / see |
 |---|---|---|
