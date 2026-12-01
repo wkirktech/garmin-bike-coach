@@ -99,7 +99,7 @@ class BikeCoachField extends WatchUi.DataField {
         if (alert == ALERT_SPIN) {
             _alertText = "SPIN " + _engine.cadTarget + "+";
             _alertUntil = _t + SHOW_ALERT_SECS;
-            buzz([100, 150, 0, 100, 100, 150]);
+            buzz([100, 500, 0, 150, 100, 500, 0, 150, 100, 500]);   // 3 long pulses: hard to miss
             tone(Attention.TONE_ALERT_HI);
         } else if (alert == ALERT_EASY) {
             _alertText = "EASY";

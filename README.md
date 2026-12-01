@@ -6,7 +6,7 @@ A simple indoor-bike coach for the Garmin Instinct 3 AMOLED and a crank cadence 
 
 | Alert | Rule (defaults) | You feel / see |
 |---|---|---|
-| Spin faster | Cadence under target for 15 s, repeats every minute | quick double buzz + high tone, **SPIN 80+** |
+| Spin faster | Cadence under target for 15 s, repeats every minute | three long buzzes + high tone, **SPIN 80+** |
 | Too hard | Heart rate above 132 for 20 s, repeats every minute | long double buzz + low tone, **EASY** |
 
 No alerts during the first 3 minutes (warm-up), when you stop pedaling (under 30 rpm) or while paused.
